@@ -1,0 +1,126 @@
+document.addEventListener('DOMContentLoaded', () => {
+
+    const channels = {
+        mrbeast: {
+            subs: 318_000_000,
+            dailyViews: 85_000_000,
+            likes: 12_500_000_000,
+            videos: 800,
+            totalViews: 58_000_000_000,
+            growth: [100, 200, 150, 400, 300, 500, 600] // Daily sub growth last 7 days (in thousands)
+        },
+        tseries: {
+            subs: 275_000_000,
+            dailyViews: 110_000_000,
+            likes: 2_000_000_000,
+            videos: 21_000,
+            totalViews: 260_000_000_000,
+            growth: [50, 80, 70, 90, 100, 120, 110]
+        },
+        ispeed: {
+            subs: 27_800_000,
+            dailyViews: 5_000_000,
+            likes: 350_000_000,
+            videos: 1_200,
+            totalViews: 2_600_000_000,
+            growth: [15, 40, 30, 80, 70, 110, 90]
+        }
+    };
+
+    const chartInstances = {};
+
+    /**
+     * Updates the UI with fresh data.
+     */
+    function updateUI() {
+        for (const channelId in channels) {
+            const data = channels[channelId];
+
+            document.getElementById(`${channelId}-subs`).textContent = data.subs.toLocaleString('en-US');
+            document.getElementById(`${channelId}-daily-views`).textContent = data.dailyViews.toLocaleString('en-US');
+            document.getElementById(`${channelId}-likes`).textContent = data.likes.toLocaleString('en-US');
+            document.getElementById(`${channelId}-videos`).textContent = data.videos.toLocaleString('en-US');
+            document.getElementById(`${channelId}-total-views`).textContent = data.totalViews.toLocaleString('en-US');
+            
+            createOrUpdateChart(channelId, data.growth);
+        }
+    }
+    
+    /**
+     * Simulates live subscriber growth every second.
+     */
+    function simulateLiveSubs() {
+        setInterval(() => {
+            for (const channelId in channels) {
+                const subElement = document.getElementById(`${channelId}-subs`);
+                let currentSubs = parseInt(subElement.textContent.replace(/,/g, ''), 10);
+                
+                // Add a small random number to simulate growth
+                const growth = Math.floor(Math.random() * 5) + 1; // 1 to 5 new subs per second
+                currentSubs += growth;
+                
+                subElement.textContent = currentSubs.toLocaleString('en-US');
+            }
+        }, 1000);
+    }
+    
+    /**
+     * Creates or updates a chart for a given channel.
+     * @param {string} channelId - The ID of the channel (e.g., 'mrbeast').
+     * @param {number[]} growthData - An array of growth numbers.
+     */
+    function createOrUpdateChart(channelId, growthData) {
+        const ctx = document.getElementById(`${channelId}-chart`).getContext('2d');
+        const labels = ['Day 1', 'Day 2', 'Day 3', 'Day 4', 'Day 5', 'Day 6', 'Today'];
+
+        if (chartInstances[channelId]) {
+            // Update existing chart
+            chartInstances[channelId].data.datasets[0].data = growthData;
+            chartInstances[channelId].update();
+        } else {
+            // Create new chart
+            chartInstances[channelId] = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Daily Subscriber Growth (in thousands)',
+                        data: growthData,
+                        backgroundColor: 'rgba(76, 175, 80, 0.2)',
+                        borderColor: 'rgba(76, 175, 80, 1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.raw.toLocaleString('en-US')}k subs`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: { color: '#aaa' }
+                        },
+                        x: {
+                            ticks: { color: '#aaa' }
+                        }
+                    }
+                }
+            });
+        }
+    }
+    
+    // Initial load
+    updateUI();
+    simulateLiveSubs();
+});

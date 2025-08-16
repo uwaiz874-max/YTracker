@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live YouTube Analytics Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Live YouTube Analytics Hub 📊</h1>
+        <p>Real-time stats for the titans of YouTube.</p>
+    </header>
+
+    <main class="dashboard-container">
+        <div class="channel-card" id="mrbeast-card">
+            <div class="card-header">
+                <img src="https://yt3.googleusercontent.com/ytc/AIdro_k-3GACbI4S2lG_222NBEuiH4uL3w508n5v9K-mrw=s176-c-k-c0x00ffffff-no-rj" alt="MrBeast Profile Picture">
+                <h2>MrBeast</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <p class="stat-label">Live Subscribers</p>
+                    <p class="stat-value live-counter" id="mrbeast-subs">0</p>
+                </div>
+                <div class="stat-item">
+                    <p class="stat-label">Daily Views</p>
+                    <p class="stat-value" id="mrbeast-daily-views">0</p>
+                </div>
+                <div class="stat-item">
+                    <p class="stat-label">Total Likes (Est.)</p>
+                    <p class="stat-value" id="mrbeast-likes">0</p>
+                </div>
+                <div class="stat-item">
+                    <p class="stat-label">Total Videos</p>
+                    <p class="stat-value" id="mrbeast-videos">0</p>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="mrbeast-chart"></canvas>
+            </div>
+            <div class="total-views">
+                Lifetime Views: <span id="mrbeast-total-views">0</span>
+            </div>
+        </div>
+
+        <div class="channel-card" id="tseries-card">
+            <div class="card-header">
+                <img src="https://yt3.googleusercontent.com/ytc/AIdro_l-p3-3-YyDAAM22-M5tfcat0unwE9f2QO2c-nOoA=s176-c-k-c0x00ffffff-no-rj" alt="T-Series Profile Picture">
+                <h2>T-Series</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <p class="stat-label">Live Subscribers</p>
+                    <p class="stat-value live-counter" id="tseries-subs">0</p>
+                </div>
+                 <div class="stat-item">
+                    <p class="stat-label">Daily Views</p>
+                    <p class="stat-value" id="tseries-daily-views">0</p>
+                </div>
+                <div class="stat-item">
+                    <p class="stat-label">Total Likes (Est.)</p>
+                    <p class="stat-value" id="tseries-likes">0</p>
+                </div>
+                <div class="stat-item">
+                    <p class="stat-label">Total Videos</p>
+                    <p class="stat-value" id="tseries-videos">0</p>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="tseries-chart"></canvas>
+            </div>
+            <div class="total-views">
+                Lifetime Views: <span id="tseries-total-views">0</span>
+            </div>
+        </div>
+
+        <div class="channel-card" id="ispeed-card">
+            <div class="card-header">
+                <img src="https://yt3.googleusercontent.com/9m_3QgxGPj3-hY2F2eZ2aOq3K_yO5kI4v5QPOu33hi2CR2v79qZ5lNa-N22Jad3E8sxq2wBs=s176-c-k-c0x00ffffff-no-rj" alt="IShowSpeed Profile Picture">
+                <h2>IShowSpeed</h2>
+            </div>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <p class="stat-label">Live Subscribers</p>
+                    <p class="stat-value live-counter" id="ispeed-subs">0</p>
+                </div>
+                 <div class="stat-item">
+                    <p class="stat-label">Daily Views</p>
+                    <p class="stat-value" id="ispeed-daily-views">0</p>
+                </div>
+                <div class="stat-item">
+                    <p class="stat-label">Total Likes (Est.)</p>
+                    <p class="stat-value" id="ispeed-likes">0</p>
+                </div>
+                <div class="stat-item">
+                    <p class="stat-label">Total Videos</p>
+                    <p class="stat-value" id="ispeed-videos">0</p>
+                </div>
+            </div>
+            <div class="chart-container">
+                <canvas id="ispeed-chart"></canvas>
+            </div>
+            <div class="total-views">
+                Lifetime Views: <span id="ispeed-total-views">0</span>
+            </div>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
